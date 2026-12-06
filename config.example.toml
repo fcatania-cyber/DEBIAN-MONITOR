@@ -1,0 +1,37 @@
+# Copy to config.toml, then enable only the sensors/services present on your machine.
+[machines.LOCAL]
+interval_seconds = 8
+
+[machines.LOCAL.sensors.local]
+cpu = true
+gpu = false # Set true for an NVIDIA GPU with nvidia-smi installed.
+cpu_warning = 80
+cpu_critical = 90
+gpu_warning = 75
+gpu_critical = 85
+
+# Uncomment installed services to show their Start/Stop and Log buttons.
+# [[machines.LOCAL.services]]
+# name = "Nginx"
+# unit = "nginx.service"
+# target = "local"
+#
+# [[machines.LOCAL.services]]
+# name = "Apache2"
+# unit = "apache2.service"
+# target = "local"
+
+# Optional remote host: configure this alias in ~/.ssh/config first.
+# [machines.LOCAL.targets.server]
+# ssh = "my-server"
+#
+# [machines.LOCAL.sensors.server]
+# cpu = true
+# gpu = false
+# cpu_warning = 80
+# cpu_critical = 90
+#
+# [[machines.LOCAL.services]]
+# name = "Nginx / server"
+# unit = "nginx.service"
+# target = "server"

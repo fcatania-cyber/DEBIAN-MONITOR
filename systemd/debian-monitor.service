@@ -1,0 +1,16 @@
+[Unit]
+Description=DEBIAN-MONITOR desktop tray
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+# Default installation: ~/DEBIAN-MONITOR with a project-local .venv.
+# Adjust these paths if you choose another directory.
+WorkingDirectory=%h/DEBIAN-MONITOR
+ExecStart=%h/DEBIAN-MONITOR/.venv/bin/python3 %h/DEBIAN-MONITOR/main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

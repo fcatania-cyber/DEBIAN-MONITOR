@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <object class="GtkWindow" id="main_window">
+    <property name="title">System Mini Monitor</property>
+    <property name="default-width">520</property>
+    <property name="default-height">130</property>
+    <property name="resizable">False</property>
+    <property name="decorated">False</property>
+    <child>
+      <object class="GtkBox">
+        <style>
+          <class name="card-container"/>
+        </style>
+        <property name="orientation">horizontal</property>
+        <property name="spacing">12</property>
+        <property name="homogeneous">True</property>
+        <property name="margin-top">15</property>
+        <property name="margin-bottom">15</property>
+        <property name="margin-start">15</property>
+        <property name="margin-end">15</property>
+        <child>
+          <object class="GtkDrawingArea" id="draw_cpu_load">
+            <property name="width-request">90</property>
+            <property name="height-request">90</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkDrawingArea" id="draw_cpu_temp">
+            <property name="width-request">90</property>
+            <property name="height-request">90</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkDrawingArea" id="draw_gpu_load">
+            <property name="width-request">90</property>
+            <property name="height-request">90</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkDrawingArea" id="draw_gpu_temp">
+            <property name="width-request">90</property>
+            <property name="height-request">90</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkDrawingArea" id="draw_gpu_vram">
+            <property name="width-request">90</property>
+            <property name="height-request">90</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

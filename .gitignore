@@ -1,0 +1,36 @@
+# Local configuration
+/.env
+/.env.*
+!/.env.example
+/config.toml
+
+# Python environments and generated files
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editors, backups and local design projects
+.idea/
+.vscode/
+*.bak
+*.swp
+*~
+*.cmb
+*.cmb-wal
+*.cmb-shm
+
+# Private working notes and packaging workspace
+/nova*.md
+/_conventions.md
+/_index.md
+/indici/
+/sessions/
+/sessions.md
+/deploygithub/

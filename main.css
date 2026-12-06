@@ -1,0 +1,46 @@
+/* GTK4 CSS. Layout and object IDs live in main.ui; edit them with Cambalache. */
+window.monitor-panel {
+    color: #101828;
+    background: #f8fafc;
+    border: 1px solid #d5dce7;
+    border-radius: 22px;
+}
+.monitor-panel label { color: #101828; }
+.monitor-panel button {
+    color: #101828;
+    background-image: none;
+    background-color: #edf1f7;
+    border: 1px solid #d5dce7;
+    border-radius: 11px;
+    box-shadow: none;
+    padding: 9px 13px;
+    font-weight: 600;
+}
+.monitor-panel button:hover { background-color: #e0e7f1; }
+.monitor-panel button:disabled { opacity: 0.55; }
+.monitor-panel button:focus-visible { outline: 2px solid #3569db; outline-offset: 2px; }
+.monitor-panel .brand-mark { font-size: 34px; color: #187c76; }
+.monitor-panel .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1.4px; }
+.monitor-panel .caption { font-size: 11px; color: #202b3c; }
+.monitor-panel .headline { font-size: 23px; font-weight: 800; }
+.monitor-panel .section-title { font-size: 13px; font-weight: 700; }
+.monitor-panel .close-button { border: none; background-color: transparent; padding: 3px 9px; font-size: 22px; }
+.monitor-panel .health-card { border-radius: 15px; padding: 18px; border: 1px solid #cdd9e7; background-color: #edf2f8; }
+.monitor-panel .health-card.ok { background-color: #e2f5ee; border-color: #a7d8c6; }
+.monitor-panel .health-card.warn { background-color: #fff0d4; border-color: #e7c37a; }
+.monitor-panel .health-card.critical { background-color: #ffe5e8; border-color: #eb9daa; }
+.monitor-panel .hardware-card { padding: 15px; border: 1px solid #d5dce7; border-radius: 15px; background-color: #ffffff; }
+.monitor-panel .primary-button { background-color: #203d71; border-color: #203d71; color: #ffffff; }
+.monitor-panel .primary-button:hover { background-color: #2b5193; }
+.monitor-panel .service-card { padding: 13px; border: 1px solid #dce2eb; border-radius: 13px; background-color: #ffffff; }
+.monitor-panel .state-dot { font-size: 14px; }
+.monitor-panel .state-dot.ok { color: #087c57; }
+.monitor-panel .state-dot.warn { color: #966000; }
+.monitor-panel .state-dot.critical { color: #bd243b; }
+.monitor-panel .state-dot.unknown { color: #627087; }
+.monitor-panel .quiet-button { background-color: transparent; }
+.monitor-panel .service-action { min-width: 46px; }
+.monitor-panel .message { padding: 12px; background-color: #fff0d4; border-radius: 10px; }
+window.hardware-monitor { background-color: transparent; background-image: none; box-shadow: none; }
+.hardware-monitor .card-container { background-color: #f8fafc; border: 1px solid #d5dce7; border-radius: 18px; padding: 5px; color: #101828; }
+.hardware-monitor drawingarea { color: #101828; }

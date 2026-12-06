@@ -1,0 +1,4 @@
+# GTK4/PyGObject and Cairo: prefer distribution packages (see README.md).
+# A venv must expose system packages, or provide equivalent PyGObject bindings.
+psutil>=5.9
+python-xlib>=0.33
