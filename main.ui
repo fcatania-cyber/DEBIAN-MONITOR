@@ -34,7 +34,7 @@
                 <style><class name="eyebrow"/></style>
               </object></child>
               <child><object class="GtkLabel" id="profile_label">
-                <property name="label">LOCAL / CONTROL CENTER</property>
+                <property name="label">OMEN / CONTROL CENTER</property>
                 <property name="xalign">0</property>
                 <style><class name="caption"/></style>
               </object></child>
@@ -87,7 +87,7 @@
                 <style><class name="section-title"/></style>
               </object></child>
               <child><object class="GtkLabel">
-                <property name="label">CPU · GPU · VRAM / locale</property>
+                <property name="label">RAM · CPU · GPU · VRAM / locale</property>
                 <property name="xalign">0</property>
                 <style><class name="caption"/></style>
               </object></child>

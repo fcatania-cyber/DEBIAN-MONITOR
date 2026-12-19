@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>Un piccolo centro di controllo per il tuo desktop Linux.</strong><br>
-  Temperature, carico di CPU e GPU, memoria video e servizi di sistema:<br>
+  Temperature, carico di RAM, CPU e GPU, memoria video e servizi di sistema:<br>
   a portata di clic, senza tenere aperto un terminale.
 </p>
 
@@ -24,6 +24,7 @@ DEBIAN-MONITOR vive nella tray di KDE Plasma. Un clic apre il pannello dei coman
 
 | Hardware | Servizi | Desktop |
 | --- | --- | --- |
+| RAM fisica utilizzata in percentuale | — | Primo quadrante a sinistra |
 | Utilizzo e temperatura CPU | Stato dei servizi systemd | Icona nella tray sensibile allo stato termico |
 | Utilizzo e temperatura GPU NVIDIA | Start e Stop con autorizzazione grafica | Pannello persistente, richiudibile con un clic |
 | VRAM utilizzata e totale in GiB | Ultime 100 righe del journal | Finestre compatte con angoli arrotondati |
@@ -130,7 +131,7 @@ Sono disponibili le opzioni `--env`, `--config`, `--ui`, `--monitor-ui` e `--css
 | Azione | Risultato |
 | --- | --- |
 | Clic sulla tray, con entrambe le finestre nascoste | Apre il pannello |
-| Clic su **Apri monitor** | Nasconde il pannello e apre i cinque quadranti |
+| Clic su **Apri monitor** | Nasconde il pannello e apre i sei quadranti |
 | Clic sulla tray, con il monitor aperto | Chiude il monitor; il pannello resta nascosto |
 | Nuovo clic sulla tray | Riapre il pannello |
 | Clic sulla tray, con il solo pannello aperto | Chiude il pannello |
@@ -148,6 +149,8 @@ Il monitor dei quadranti è avviabile anche da solo:
 ```
 
 Chiudi l’eventuale istanza standalone prima di usare quella integrata nella tray.
+
+Il primo quadrante a sinistra mostra la **RAM fisica utilizzata in percentuale**, calcolata come `(totale − disponibile) / totale × 100` tramite `psutil.virtual_memory().percent`. La memoria recuperabile è considerata disponibile; la swap non è inclusa.
 
 ### Colori e allarmi
 
@@ -195,10 +198,10 @@ Per gli host remoti Start/Stop mantiene `sudo -n systemctl`: i permessi vanno pr
 | `main.ui` → `control_window` | Layout del pannello, etichette, spaziature e pulsanti |
 | `main.ui` → `service_row` | Scheda riutilizzata per ogni servizio configurato |
 | `main.ui` → `log_window` | Finestra del journal |
-| `monitor.ui` | Dimensioni, disposizione e spaziature delle cinque aree grafiche |
+| `monitor.ui` | Dimensioni, disposizione e spaziature delle sei aree grafiche |
 | `main.css` | Colori, bordi, font e stile delle schede |
 
-**I quadranti non sono widget circolari già pronti.** Sono disegnati da Python con Cairo dentro cinque `GtkDrawingArea`. In Cambalache vedrai quindi le aree rettangolari, non gli archi e i valori: è il comportamento previsto.
+**I quadranti non sono widget circolari già pronti.** Sono disegnati da Python con Cairo dentro sei `GtkDrawingArea`. In Cambalache vedrai quindi le aree rettangolari, non gli archi e i valori: è il comportamento previsto.
 
 Per modificare il disegno dei quadranti intervieni su `CircularGauge` in `monitor.py`. Mantieni gli ID degli oggetti esistenti: il codice li usa per collegare controlli e dati. L’aggiunta di una nuova azione richiede anche il relativo callback Python.
 

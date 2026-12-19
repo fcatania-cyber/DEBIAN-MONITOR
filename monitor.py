@@ -1,4 +1,4 @@
-"""Francesco's five GTK4 gauges, reusable by the tray and runnable standalone."""
+"""Francesco's six GTK4 gauges, reusable by the tray and runnable standalone."""
 from __future__ import annotations
 
 import argparse
@@ -88,6 +88,8 @@ class CircularGauge:
 
 def read_metrics():
     # Runs on a dedicated worker; no subprocess or sampling blocks the GTK loop.
+    # Physical RAM in use; psutil excludes reclaimable memory via available RAM.
+    ram_percent = psutil.virtual_memory().percent
     cpu_load = psutil.cpu_percent(interval=None)
     cpu_temp, cpu_error = cpu_temperature(Target("local", None))
     gpu_load = gpu_temp = used = total = None
@@ -115,7 +117,7 @@ def read_metrics():
             errors.append("GPU: alcuni valori non disponibili")
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         errors.append(f"GPU: {error}")
-    return (cpu_load, cpu_temp, gpu_load, gpu_temp, used, total), "\n".join(errors)
+    return (ram_percent, cpu_load, cpu_temp, gpu_load, gpu_temp, used, total), "\n".join(errors)
 
 
 class HardwareMonitor:
@@ -127,6 +129,7 @@ class HardwareMonitor:
         self.window.connect("close-request", self._close_request)
         self.on_visibility = on_visibility or (lambda visible: None)
         self.gauges = [
+            CircularGauge(self.builder.get_object("draw_ram_load"), "RAM", 100, "%", (0.10, 0.70, 0.70)),
             CircularGauge(self.builder.get_object("draw_cpu_load"), "CPU", 100, "%", (0.20, 0.60, 0.95)),
             CircularGauge(self.builder.get_object("draw_cpu_temp"), "CPU", 100, "°C", (0.95, 0.45, 0.15)),
             CircularGauge(self.builder.get_object("draw_gpu_load"), "GPU", 100, "%", (0.15, 0.80, 0.45)),
@@ -177,11 +180,11 @@ class HardwareMonitor:
         try:
             values, error = future.result()
         except Exception as failure:
-            values, error = (None,) * 6, str(failure)
-        for gauge, value in zip(self.gauges, values[:5]):
+            values, error = (None,) * 7, str(failure)
+        for gauge, value in zip(self.gauges, values[:6]):
             gauge.update(value)
-        if values[5] is not None:
-            self.gauges[4].update(values[4], values[5])
+        if values[6] is not None:
+            self.gauges[5].update(values[5], values[6])
         self.window.set_tooltip_text(error or None)
         return GLib.SOURCE_REMOVE
 
