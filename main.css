@@ -29,8 +29,9 @@ window.monitor-panel {
 .monitor-panel .health-card.ok { background-color: #e2f5ee; border-color: #a7d8c6; }
 .monitor-panel .health-card.warn { background-color: #fff0d4; border-color: #e7c37a; }
 .monitor-panel .health-card.critical { background-color: #ffe5e8; border-color: #eb9daa; }
-.monitor-panel .hardware-card { padding: 15px; border: 1px solid #d5dce7; border-radius: 15px; background-color: #ffffff; }
+.monitor-panel .hardware-card { padding: 5px; border: 1px solid #d5dce7; border-radius: 15px; background-color: #ffffff; }
 .monitor-panel .primary-button { background-color: #203d71; border-color: #203d71; color: #ffffff; }
+.monitor-panel .primary-button label { color: inherit; }
 .monitor-panel .primary-button:hover { background-color: #2b5193; }
 .monitor-panel .service-card { padding: 13px; border: 1px solid #dce2eb; border-radius: 13px; background-color: #ffffff; }
 .monitor-panel .state-dot { font-size: 14px; }
@@ -41,6 +42,7 @@ window.monitor-panel {
 .monitor-panel .quiet-button { background-color: transparent; }
 .monitor-panel .service-action { min-width: 46px; }
 .monitor-panel .message { padding: 12px; background-color: #fff0d4; border-radius: 10px; }
-window.hardware-monitor { background-color: transparent; background-image: none; box-shadow: none; }
-.hardware-monitor .card-container { background-color: #f8fafc; border: 1px solid #d5dce7; border-radius: 18px; padding: 5px; color: #101828; }
+window.hardware-monitor { background-color: #f8fafc; background-image: none; box-shadow: none; border-radius: 22px; }
+.hardware-monitor .card-container { background-color: #f8fafc; border: 1px solid #d5dce7; border-radius: 22px; padding: 5px; color: #101828; }
 .hardware-monitor drawingarea { color: #101828; }
+
